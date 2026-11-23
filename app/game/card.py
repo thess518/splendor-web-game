@@ -26,6 +26,9 @@ class Card:
         if self.points not in range(6):
             raise ValueError("Card points must be between 0 and 5.")
 
+        if not isinstance(self.cost, dict):
+                    raise ValueError("Card cost must be a dictionary.")
+
         for gem_color in self.cost:
             if not isinstance(gem_color, GemColor):
                 raise ValueError("Gem color of the cost must be a GemColor.")
@@ -33,6 +36,3 @@ class Card:
         for token_amount in self.cost.values():
             if token_amount <= 0:
                 raise ValueError("Card cost must be positive.")
-
-        if not isinstance(self.cost, dict):
-            raise ValueError("Card cost must be a dictionary.")
