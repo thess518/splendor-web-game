@@ -43,3 +43,124 @@ def test_players_have_independent_cards():
     player1.cards[GemColor.BLUE] = 2
 
     assert player2.cards[GemColor.BLUE] == 0
+
+
+def test_take_a_white_token(sample_player):
+    sample_player.take_tokens({GemColor.WHITE: 1})
+
+    assert sample_player.tokens[GemColor.WHITE] == 1
+
+
+def test_take_two_white_token(sample_player):
+    sample_player.take_tokens({GemColor.WHITE: 2})
+    
+    assert sample_player.tokens[GemColor.WHITE] == 2
+
+
+def test_take_various_tokens(sample_player):
+    sample_player.take_tokens({
+        GemColor.WHITE: 1,
+        GemColor.BLACK: 1,
+        GemColor.BLUE: 1
+    })
+
+    assert sample_player.tokens[GemColor.WHITE] == 1
+    assert sample_player.tokens[GemColor.BLACK] == 1
+    assert sample_player.tokens[GemColor.BLUE] == 1
+
+
+def test_take_zero_token(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.take_tokens({GemColor.WHITE: 0})
+
+
+def test_take_negative_tokens(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.take_tokens({GemColor.WHITE: -1})
+
+
+def test_take_string_amount_of_token(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.take_tokens({GemColor.WHITE: "1"})
+
+
+def test_take_string_token(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.take_tokens({"white": 1})
+
+
+def test_invalid_take_does_not_change_player_tokens(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.take_tokens({GemColor.WHITE: -1})
+
+    assert sample_player.tokens[GemColor.WHITE] == 0
+
+
+def test_return_white_token(sample_player):
+    sample_player.take_tokens({GemColor.WHITE: 2})
+
+    sample_player.return_tokens({GemColor.WHITE: 1})
+
+    assert sample_player.tokens[GemColor.WHITE] == 1
+
+
+def test_return_various_tokens(sample_player):
+    sample_player.take_tokens({
+        GemColor.WHITE: 1,
+        GemColor.BLACK: 1,
+        GemColor.BLUE: 1
+    })
+
+    sample_player.return_tokens({
+        GemColor.WHITE: 1,
+        GemColor.BLACK: 1
+    })
+
+    assert sample_player.tokens[GemColor.WHITE] == 0
+    assert sample_player.tokens[GemColor.BLACK] == 0
+    assert sample_player.tokens[GemColor.BLUE] == 1
+
+
+def test_return_zero_token(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.return_tokens({GemColor.WHITE: 0})
+
+
+def test_return_negative_tokens(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.return_tokens({GemColor.WHITE: -1})
+
+
+def test_return_string_amount_of_token(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.return_tokens({GemColor.WHITE: "1"})
+
+
+def test_return_string_token(sample_player):
+    with pytest.raises(ValueError):
+        sample_player.return_tokens({"white": 1})
+
+
+def test_return_more_tokens_than_owned(sample_player):
+    sample_player.take_tokens({GemColor.WHITE: 1})
+
+    with pytest.raises(ValueError):
+        sample_player.return_tokens({GemColor.WHITE: 2})
+
+    assert sample_player.tokens[GemColor.WHITE] == 1
+
+
+def test_invalid_return_does_not_change_player_tokens(sample_player):
+    sample_player.take_tokens({
+        GemColor.WHITE: 2,
+        GemColor.BLUE: 1
+    })
+
+    with pytest.raises(ValueError):
+        sample_player.return_tokens({
+            GemColor.WHITE: 1,
+            GemColor.BLUE: 2
+            })
+
+    assert sample_player.tokens[GemColor.WHITE] == 2
+    assert sample_player.tokens[GemColor.BLUE] == 1
