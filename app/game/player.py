@@ -34,34 +34,21 @@ class Player:
 
     def take_tokens(self, tokens: dict[GemColor, int]):
         for color, amount in tokens.items():
-            if not isinstance(color, GemColor):
-                raise ValueError("Tokens must be GemColor.")
-            
-            if not isinstance(amount, int) or amount <= 0:
-                raise ValueError("Token amount must be a positive integer.")
-
-        for color, amount in tokens.items():
             self.tokens[color] += amount
 
     def return_tokens(self, tokens: dict[GemColor, int]):
         for color, amount in tokens.items():
-            if not isinstance(color, GemColor):
-                raise ValueError("Tokens must be GemColor.")
-            
-            if not isinstance(amount, int) or amount <= 0:
-                raise ValueError("Token amount must be a positive integer.")
-
-            if self.tokens[color] < amount:
-                raise ValueError("Not enough tokens.")
-
-        for color, amount in tokens.items():
             self.tokens[color] -= amount
 
-    def buy_card(self, card: Card):
-        pass
+    def buy_card(self, card: Card, payment: dict[GemColor, int]):
+        for gem_color, amount in payment.items():
+            self.tokens[gem_color] -= amount
 
+        self.cards[card.bonus] += 1
+        self.points += card.points
+        
     def reserve_card(self, card: Card):
-        pass
+        self.reserved_cards.append(card)
 
     def choose_noble(self, noble: Noble):
         pass
