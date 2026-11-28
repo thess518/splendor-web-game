@@ -2,6 +2,7 @@ import pytest
 from app.game.token import GemColor
 from app.game.player import Player
 from app.game.card import Card
+from app.game.noble import Noble
 
 
 @pytest.fixture
@@ -113,3 +114,19 @@ def test_reserve_a_card(sample_player, sample_card):
     sample_player.reserve_card(sample_card)
 
     assert sample_player.reserved_cards[0] == sample_card
+
+
+def test_choose_a_noble(sample_player):
+    noble = Noble(0, {GemColor.BLACK: 3})
+
+    sample_player.receive_noble(noble)
+
+    assert noble in sample_player.nobles
+    assert len(sample_player.nobles) == 1
+
+
+def test_choose_multiple_nobles(sample_player):
+    sample_player.receive_noble(Noble(0, {GemColor.BLACK: 3}))
+    sample_player.receive_noble(Noble(1, {GemColor.BLUE: 3}))
+
+    assert len(sample_player.nobles) == 2

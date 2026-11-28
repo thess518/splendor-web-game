@@ -50,5 +50,5 @@ class Player:
     def reserve_card(self, card: Card):
         self.reserved_cards.append(card)
 
-    def choose_noble(self, noble: Noble):
-        pass
+    def receive_noble(self, noble: Noble):
+        self.nobles.append(noble)
