@@ -1,0 +1,937 @@
+[
+    {
+        "card_id": 0,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "blue": 3
+        }
+    },
+    {
+        "card_id": 1,
+        "tier": 1,
+        "bonus": "white",
+        "points": 1,
+        "cost": {
+            "green": 4
+        }
+    },
+    {
+        "card_id": 2,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "red": 2,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 3,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "blue": 2,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 4,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "white": 3,
+            "blue": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 5,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "blue": 2,
+            "green": 2,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 6,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "blue": 1,
+            "green": 1,
+            "red": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 7,
+        "tier": 1,
+        "bonus": "white",
+        "points": 0,
+        "cost": {
+            "blue": 1,
+            "green": 2,
+            "red": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 8,
+        "tier": 2,
+        "bonus": "white",
+        "points": 2,
+        "cost": {
+            "red": 5
+        }
+    },
+    {
+        "card_id": 9,
+        "tier": 2,
+        "bonus": "white",
+        "points": 3,
+        "cost": {
+            "white": 6
+        }
+    },
+    {
+        "card_id": 10,
+        "tier": 2,
+        "bonus": "white",
+        "points": 2,
+        "cost": {
+            "red": 5,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 11,
+        "tier": 2,
+        "bonus": "white",
+        "points": 2,
+        "cost": {
+            "green": 1,
+            "red": 4,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 12,
+        "tier": 2,
+        "bonus": "white",
+        "points": 1,
+        "cost": {
+            "green": 3,
+            "red": 2,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 13,
+        "tier": 2,
+        "bonus": "white",
+        "points": 1,
+        "cost": {
+            "white": 2,
+            "blue": 3,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 14,
+        "tier": 3,
+        "bonus": "white",
+        "points": 4,
+        "cost": {
+            "black": 7
+        }
+    },
+    {
+        "card_id": 15,
+        "tier": 3,
+        "bonus": "white",
+        "points": 4,
+        "cost": {
+            "white": 3,
+            "red": 3,
+            "black": 6
+        }
+    },
+    {
+        "card_id": 16,
+        "tier": 3,
+        "bonus": "white",
+        "points": 3,
+        "cost": {
+            "blue": 3,
+            "green": 3,
+            "red": 5,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 17,
+        "tier": 3,
+        "bonus": "white",
+        "points": 5,
+        "cost": {
+            "white": 3,
+            "black": 7
+        }
+    },
+    {
+        "card_id": 18,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "black": 3
+        }
+    },
+    {
+        "card_id": 19,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 1,
+        "cost": {
+            "red": 4
+        }
+    },
+    {
+        "card_id": 20,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 21,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "green": 2,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 22,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "blue": 1,
+            "green": 3,
+            "red": 1
+        }
+    },
+    {
+        "card_id": 23,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "green": 2,
+            "red": 2
+        }
+    },
+    {
+        "card_id": 24,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "green": 1,
+            "red": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 25,
+        "tier": 1,
+        "bonus": "blue",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "green": 1,
+            "red": 2,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 26,
+        "tier": 2,
+        "bonus": "blue",
+        "points": 2,
+        "cost": {
+            "blue": 5
+        }
+    },
+    {
+        "card_id": 27,
+        "tier": 2,
+        "bonus": "blue",
+        "points": 3,
+        "cost": {
+            "blue": 6
+        }
+    },
+    {
+        "card_id": 28,
+        "tier": 2,
+        "bonus": "blue",
+        "points": 2,
+        "cost": {
+            "white": 5,
+            "blue": 3
+        }
+    },
+    {
+        "card_id": 29,
+        "tier": 2,
+        "bonus": "blue",
+        "points": 2,
+        "cost": {
+            "white": 2,
+            "red": 1,
+            "black": 4
+        }
+    },
+    {
+        "card_id": 30,
+        "tier": 2,
+        "bonus": "blue",
+        "points": 1,
+        "cost": {
+            "blue": 2,
+            "green": 2,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 31,
+        "tier": 2,
+        "bonus": "blue",
+        "points": 1,
+        "cost": {
+            "blue": 2,
+            "green": 3,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 32,
+        "tier": 3,
+        "bonus": "blue",
+        "points": 4,
+        "cost": {
+            "white": 7
+        }
+    },
+    {
+        "card_id": 33,
+        "tier": 3,
+        "bonus": "blue",
+        "points": 4,
+        "cost": {
+            "white": 6,
+            "blue": 3,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 34,
+        "tier": 3,
+        "bonus": "blue",
+        "points": 3,
+        "cost": {
+            "white": 3,
+            "green": 3,
+            "red": 3,
+            "black": 5
+        }
+    },
+    {
+        "card_id": 35,
+        "tier": 3,
+        "bonus": "blue",
+        "points": 5,
+        "cost": {
+            "white": 7,
+            "blue": 3
+        }
+    },
+    {
+        "card_id": 36,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "red": 3
+        }
+    },
+    {
+        "card_id": 37,
+        "tier": 1,
+        "bonus": "green",
+        "points": 1,
+        "cost": {
+            "black": 4
+        }
+    },
+    {
+        "card_id": 38,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "white": 2,
+            "blue": 1
+        }
+    },
+    {
+        "card_id": 39,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "blue": 2,
+            "red": 2
+        }
+    },
+    {
+        "card_id": 40,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "blue": 3,
+            "green": 1
+        }
+    },
+    {
+        "card_id": 41,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "blue": 1,
+            "red": 2,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 42,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "blue": 1,
+            "red": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 43,
+        "tier": 1,
+        "bonus": "green",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "blue": 1,
+            "red": 1,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 44,
+        "tier": 2,
+        "bonus": "green",
+        "points": 2,
+        "cost": {
+            "green": 5
+        }
+    },
+    {
+        "card_id": 45,
+        "tier": 2,
+        "bonus": "green",
+        "points": 3,
+        "cost": {
+            "green": 6
+        }
+    },
+    {
+        "card_id": 46,
+        "tier": 2,
+        "bonus": "green",
+        "points": 2,
+        "cost": {
+            "blue": 5,
+            "green": 3
+        }
+    },
+    {
+        "card_id": 47,
+        "tier": 2,
+        "bonus": "green",
+        "points": 2,
+        "cost": {
+            "white": 4,
+            "blue": 2,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 48,
+        "tier": 2,
+        "bonus": "green",
+        "points": 1,
+        "cost": {
+            "white": 2,
+            "blue": 3,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 49,
+        "tier": 2,
+        "bonus": "green",
+        "points": 1,
+        "cost": {
+            "white": 3,
+            "green": 2,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 50,
+        "tier": 3,
+        "bonus": "green",
+        "points": 4,
+        "cost": {
+            "blue": 7
+        }
+    },
+    {
+        "card_id": 51,
+        "tier": 3,
+        "bonus": "green",
+        "points": 4,
+        "cost": {
+            "white": 3,
+            "blue": 6,
+            "green": 3
+        }
+    },
+    {
+        "card_id": 52,
+        "tier": 3,
+        "bonus": "green",
+        "points": 3,
+        "cost": {
+            "white": 5,
+            "blue": 3,
+            "red": 3,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 53,
+        "tier": 3,
+        "bonus": "green",
+        "points": 5,
+        "cost": {
+            "blue": 7,
+            "green": 3
+        }
+    },
+    {
+        "card_id": 54,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "white": 3
+        }
+    },
+    {
+        "card_id": 55,
+        "tier": 1,
+        "bonus": "red",
+        "points": 1,
+        "cost": {
+            "white": 4
+        }
+    },
+    {
+        "card_id": 56,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "blue": 2,
+            "green": 1
+        }
+    },
+    {
+        "card_id": 57,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "white": 2,
+            "red": 2
+        }
+    },
+    {
+        "card_id": 58,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "red": 1,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 59,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "white": 2,
+            "green": 1,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 60,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "blue": 1,
+            "green": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 61,
+        "tier": 1,
+        "bonus": "red",
+        "points": 0,
+        "cost": {
+            "white": 2,
+            "blue": 1,
+            "green": 1,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 62,
+        "tier": 2,
+        "bonus": "red",
+        "points": 2,
+        "cost": {
+            "black": 5
+        }
+    },
+    {
+        "card_id": 63,
+        "tier": 2,
+        "bonus": "red",
+        "points": 3,
+        "cost": {
+            "red": 6
+        }
+    },
+    {
+        "card_id": 64,
+        "tier": 2,
+        "bonus": "red",
+        "points": 2,
+        "cost": {
+            "white": 3,
+            "black": 5
+        }
+    },
+    {
+        "card_id": 65,
+        "tier": 2,
+        "bonus": "red",
+        "points": 2,
+        "cost": {
+            "white": 1,
+            "blue": 4,
+            "green": 2
+        }
+    },
+    {
+        "card_id": 66,
+        "tier": 2,
+        "bonus": "red",
+        "points": 1,
+        "cost": {
+            "white": 2,
+            "red": 2,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 67,
+        "tier": 2,
+        "bonus": "red",
+        "points": 1,
+        "cost": {
+            "blue": 3,
+            "red": 2,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 68,
+        "tier": 3,
+        "bonus": "red",
+        "points": 4,
+        "cost": {
+            "green": 7
+        }
+    },
+    {
+        "card_id": 69,
+        "tier": 3,
+        "bonus": "red",
+        "points": 4,
+        "cost": {
+            "blue": 3,
+            "green": 6,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 70,
+        "tier": 3,
+        "bonus": "red",
+        "points": 3,
+        "cost": {
+            "white": 3,
+            "blue": 5,
+            "green": 3,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 71,
+        "tier": 3,
+        "bonus": "red",
+        "points": 5,
+        "cost": {
+            "green": 7,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 72,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "green": 3
+        }
+    },
+    {
+        "card_id": 73,
+        "tier": 1,
+        "bonus": "black",
+        "points": 1,
+        "cost": {
+            "blue": 4
+        }
+    },
+    {
+        "card_id": 74,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "green": 2,
+            "red": 1
+        }
+    },
+    {
+        "card_id": 75,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "white": 2,
+            "green": 2
+        }
+    },
+    {
+        "card_id": 76,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "green": 1,
+            "red": 3,
+            "black": 1
+        }
+    },
+    {
+        "card_id": 77,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "white": 2,
+            "blue": 2,
+            "red": 1
+        }
+    },
+    {
+        "card_id": 78,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "blue": 1,
+            "green": 1,
+            "red": 1
+        }
+    },
+    {
+        "card_id": 79,
+        "tier": 1,
+        "bonus": "black",
+        "points": 0,
+        "cost": {
+            "white": 1,
+            "blue": 2,
+            "green": 1,
+            "red": 1
+        }
+    },
+    {
+        "card_id": 80,
+        "tier": 2,
+        "bonus": "black",
+        "points": 2,
+        "cost": {
+            "white": 5
+        }
+    },
+    {
+        "card_id": 81,
+        "tier": 2,
+        "bonus": "black",
+        "points": 3,
+        "cost": {
+            "black": 6
+        }
+    },
+    {
+        "card_id": 82,
+        "tier": 2,
+        "bonus": "black",
+        "points": 2,
+        "cost": {
+            "green": 5,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 83,
+        "tier": 2,
+        "bonus": "black",
+        "points": 2,
+        "cost": {
+            "blue": 1,
+            "green": 4,
+            "red": 2
+        }
+    },
+    {
+        "card_id": 84,
+        "tier": 2,
+        "bonus": "black",
+        "points": 1,
+        "cost": {
+            "white": 3,
+            "blue": 2,
+            "green": 2
+        }
+    },
+    {
+        "card_id": 85,
+        "tier": 2,
+        "bonus": "black",
+        "points": 1,
+        "cost": {
+            "white": 3,
+            "green": 3,
+            "black": 2
+        }
+    },
+    {
+        "card_id": 86,
+        "tier": 3,
+        "bonus": "black",
+        "points": 4,
+        "cost": {
+            "red": 7
+        }
+    },
+    {
+        "card_id": 87,
+        "tier": 3,
+        "bonus": "black",
+        "points": 4,
+        "cost": {
+            "green": 3,
+            "red": 6,
+            "black": 3
+        }
+    },
+    {
+        "card_id": 88,
+        "tier": 3,
+        "bonus": "black",
+        "points": 3,
+        "cost": {
+            "white": 3,
+            "blue": 3,
+            "green": 5,
+            "red": 3
+        }
+    },
+    {
+        "card_id": 89,
+        "tier": 3,
+        "bonus": "black",
+        "points": 5,
+        "cost": {
+            "red": 7,
+            "black": 3
+        }
+    }
+]
