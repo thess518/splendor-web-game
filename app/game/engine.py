@@ -19,35 +19,31 @@ class GameEngine:
             raise ValueError("Player count must be between 2 and 4.")
 
         self.players = []
-        self.token_bank = TokenBank.create_initial_bank(player_count)
-        self.current_player_index = 0
-
         for player_id in range(player_count):
             self.players.append(
                 Player.create_initial_player(player_id)
             )
 
+        self.token_bank = TokenBank.create_initial_bank(player_count)
+
+        self.current_player_index = 0
+
+        self.card_deck = {tier: [] for tier in range(1, 4)}
+        self.create_card_decks()
+
+        self.visible_cards = {tier: [] for tier in range(1, 4)}
+        self.draw_initial_visible_cards()
+
     def create_card_decks(self):
         cards = load_cards()
 
-        tier1 = []
-        tier2 = []
-        tier3 = []
-    
         for card in cards:
-            if card.tier == 1:
-                tier1.append(card)
-            elif card.tier == 2:
-                tier2.append(card)
-            elif card.tier == 3:
-                tier3.append(card)
+            self.card_deck[card.tier].append(card)
 
-        random.shuffle(tier1)
-        random.shuffle(tier2)
-        random.shuffle(tier3)
+        for tier in self.card_deck:
+            random.shuffle(self.card_deck[tier])
 
-        self.card_deck = {
-            1: tier1,
-            2: tier2,
-            3: tier3,
-        }
+    def draw_initial_visible_cards(self):
+        for tier in self.card_deck:
+            for _ in range(4):
+                self.visible_cards[tier].append(self.card_deck[tier].pop())

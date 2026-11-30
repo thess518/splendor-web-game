@@ -11,6 +11,19 @@ def sample_game():
     return(GameEngine())
 
 
+@pytest.fixture
+def game_with_card_decks(sample_game):
+    sample_game.card_deck = {tier: [] for tier in range(1, 4)}
+    sample_game.create_card_decks()
+    return(sample_game)
+
+
+@pytest.fixture
+def initialized_game(sample_game):
+    sample_game.create_game(2)
+    return sample_game
+
+
 def test_create_two_players(sample_game):
     sample_game.create_game(2)
 
@@ -76,32 +89,49 @@ def test_games_have_independent_players():
     assert game2.players[0].tokens[GemColor.WHITE] == 0
 
 
-def test_card_deck_counts(sample_game):
-    sample_game.create_card_decks()
-
-    assert len(sample_game.card_deck[1]) == 40
-    assert len(sample_game.card_deck[2]) == 30
-    assert len(sample_game.card_deck[3]) == 20
+def test_card_deck_counts(game_with_card_decks):
+    assert len(game_with_card_decks.card_deck[1]) == 40
+    assert len(game_with_card_decks.card_deck[2]) == 30
+    assert len(game_with_card_decks.card_deck[3]) == 20
 
 
-def test_cards_are_in_correct_tier(sample_game):
-    sample_game.create_card_decks()
+def test_cards_are_in_correct_tier(game_with_card_decks):
+    game_with_card_decks.card_deck = {tier: [] for tier in range(1, 4)}
+    game_with_card_decks.create_card_decks()
 
-    for tier, cards in sample_game.card_deck.items():
+    for tier, cards in game_with_card_decks.card_deck.items():
         for card in cards:
             assert card.tier == tier
 
 
-def test_all_cards_are_unique(sample_game):
-    sample_game.create_card_decks()
+def test_all_cards_are_unique(game_with_card_decks):
+    game_with_card_decks.card_deck = {tier: [] for tier in range(1, 4)}
+    game_with_card_decks.create_card_decks()
 
     all_cards = (
-        sample_game.card_deck[1]
-        + sample_game.card_deck[2]
-        + sample_game.card_deck[3]
+        game_with_card_decks.card_deck[1]
+        + game_with_card_decks.card_deck[2]
+        + game_with_card_decks.card_deck[3]
     )
 
     card_ids = [card.card_id for card in all_cards]
 
     assert len(card_ids) == 90
     assert len(set(card_ids)) == 90
+
+
+def test_initial_visible_cards_have_four_cards(initialized_game):
+    for tier in initialized_game.visible_cards:
+        assert len(initialized_game.visible_cards[tier]) == 4
+
+
+def test_card_deck_counts_after_initial_draw(initialized_game):
+    assert len(initialized_game.card_deck[1]) == 36
+    assert len(initialized_game.card_deck[2]) == 26
+    assert len(initialized_game.card_deck[3]) == 16
+
+
+def test_visible_cards_are_not_in_card_deck(initialized_game):
+    for tier in initialized_game.card_deck:
+        for card in initialized_game.visible_cards[tier]:
+            assert card not in initialized_game.card_deck[tier]
