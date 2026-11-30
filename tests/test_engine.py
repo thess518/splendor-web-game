@@ -74,3 +74,34 @@ def test_games_have_independent_players():
     game1.players[0].tokens[GemColor.WHITE] = 3
 
     assert game2.players[0].tokens[GemColor.WHITE] == 0
+
+
+def test_card_deck_counts(sample_game):
+    sample_game.create_card_decks()
+
+    assert len(sample_game.card_deck[1]) == 40
+    assert len(sample_game.card_deck[2]) == 30
+    assert len(sample_game.card_deck[3]) == 20
+
+
+def test_cards_are_in_correct_tier(sample_game):
+    sample_game.create_card_decks()
+
+    for tier, cards in sample_game.card_deck.items():
+        for card in cards:
+            assert card.tier == tier
+
+
+def test_all_cards_are_unique(sample_game):
+    sample_game.create_card_decks()
+
+    all_cards = (
+        sample_game.card_deck[1]
+        + sample_game.card_deck[2]
+        + sample_game.card_deck[3]
+    )
+
+    card_ids = [card.card_id for card in all_cards]
+
+    assert len(card_ids) == 90
+    assert len(set(card_ids)) == 90
