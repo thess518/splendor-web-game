@@ -1,0 +1,77 @@
+[
+  {
+    "noble_id": 0,
+    "request": {
+      "white": 4,
+      "blue": 4
+    }
+  },
+  {
+    "noble_id": 1,
+    "request": {
+      "blue": 4,
+      "green": 4
+    }
+  },
+  {
+    "noble_id": 2,
+    "request": {
+      "green": 4,
+      "red": 4
+    }
+  },
+  {
+    "noble_id": 3,
+    "request": {
+      "red": 4,
+      "black": 4
+    }
+  },
+  {
+    "noble_id": 4,
+    "request": {
+      "black": 4,
+      "white": 4
+    }
+  },
+  {
+    "noble_id": 5,
+    "request": {
+      "white": 3,
+      "blue": 3,
+      "green": 3
+    }
+  },
+  {
+    "noble_id": 6,
+    "request": {
+      "blue": 3,
+      "green": 3,
+      "red": 3
+    }
+  },
+  {
+    "noble_id": 7,
+    "request": {
+      "green": 3,
+      "red": 3,
+      "black": 3
+    }
+  },
+  {
+    "noble_id": 8,
+    "request": {
+      "red": 3,
+      "black": 3,
+      "white": 3
+    }
+  },
+  {
+    "noble_id": 9,
+    "request": {
+      "black": 3,
+      "white": 3,
+      "blue": 3
+    }
+  }
+]
