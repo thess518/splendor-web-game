@@ -39,4 +39,4 @@ def test_valid_card_costs(cards):
     for card in cards:
         for color, amount in card.cost.items():
             assert color != GemColor.GOLD
-            assert amount >= 0
+            assert amount > 0
