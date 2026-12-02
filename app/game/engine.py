@@ -4,6 +4,7 @@ from app.game.card import Card
 from app.game.noble import Noble
 from app.game.player import Player
 from app.game.card_loader import load_cards
+from app.game.noble_loader import load_nobles
 
 class GameEngine:
     def __init__(self):
@@ -34,6 +35,8 @@ class GameEngine:
         self.visible_cards = {tier: [] for tier in range(1, 4)}
         self.draw_initial_visible_cards()
 
+        self.select_available_nobles()
+
     def create_card_decks(self):
         cards = load_cards()
 
@@ -47,3 +50,9 @@ class GameEngine:
         for tier in self.card_deck:
             for _ in range(4):
                 self.visible_cards[tier].append(self.card_deck[tier].pop())
+
+    def select_available_nobles(self):
+        nobles = load_nobles()
+        number_of_nobles = len(self.players) + 1
+        
+        self.available_nobles = random.sample(nobles, number_of_nobles)

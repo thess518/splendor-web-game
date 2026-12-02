@@ -135,3 +135,20 @@ def test_visible_cards_are_not_in_card_deck(initialized_game):
     for tier in initialized_game.card_deck:
         for card in initialized_game.visible_cards[tier]:
             assert card not in initialized_game.card_deck[tier]
+
+
+def test_selected_noble_counts(sample_game):
+    for player in range(2, 5):
+        sample_game.create_game(player)
+        assert len(sample_game.available_nobles) == player + 1
+
+
+def test_selected_nobles_are_unique(sample_game):
+    sample_game.create_game(4)
+
+    noble_ids = [
+        noble.noble_id
+        for noble in sample_game.available_nobles
+    ]
+
+    assert len(noble_ids) == len(set(noble_ids))
