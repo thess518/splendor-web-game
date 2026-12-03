@@ -96,18 +96,12 @@ def test_card_deck_counts(game_with_card_decks):
 
 
 def test_cards_are_in_correct_tier(game_with_card_decks):
-    game_with_card_decks.card_deck = {tier: [] for tier in range(1, 4)}
-    game_with_card_decks.create_card_decks()
-
     for tier, cards in game_with_card_decks.card_deck.items():
         for card in cards:
             assert card.tier == tier
 
 
 def test_all_cards_are_unique(game_with_card_decks):
-    game_with_card_decks.card_deck = {tier: [] for tier in range(1, 4)}
-    game_with_card_decks.create_card_decks()
-
     all_cards = (
         game_with_card_decks.card_deck[1]
         + game_with_card_decks.card_deck[2]
@@ -152,3 +146,114 @@ def test_selected_nobles_are_unique(sample_game):
     ]
 
     assert len(noble_ids) == len(set(noble_ids))
+
+
+def test_take_three_different_tokens(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    initialized_game.take_tokens({
+        GemColor.BLACK: 1,
+        GemColor.BLUE: 1,
+        GemColor.GREEN:1
+    })
+
+    for color, amount in initialized_game.token_bank.tokens.items():
+        if color in [GemColor.BLACK, GemColor.BLUE, GemColor.GREEN]:
+            assert amount == 3
+        elif color == GemColor.GOLD:
+            assert amount == 5
+        else:
+            assert amount == 4
+
+    for color, amount in player.tokens.items():
+        if color in [GemColor.BLACK, GemColor.BLUE, GemColor.GREEN]:
+            assert amount == 1
+        else:
+            assert amount == 0
+
+
+def test_take_two_same_tokens(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    initialized_game.take_tokens({
+        GemColor.BLACK: 2
+    })
+
+    for color, amount in initialized_game.token_bank.tokens.items():
+        if color == GemColor.BLACK:
+            assert amount == 2
+        elif color == GemColor.GOLD:
+            assert amount == 5
+        else:
+            assert amount == 4
+
+    for color, amount in player.tokens.items():
+        if color == GemColor.BLACK:
+            assert amount == 2
+        else:
+            assert amount == 0
+
+
+def test_take_gold_token(initialized_game):
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.GOLD: 1
+        })
+
+
+def test_take_two_different_tokens(initialized_game):
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.BLACK: 1,
+            GemColor.BLUE: 1
+        })
+
+
+def test_take_zero_token(initialized_game):
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.BLACK: 1,
+            GemColor.BLUE: 1,
+            GemColor.WHITE: 0
+        })
+
+
+def test_take_three_different_tokens_with_invalid_amount(initialized_game):
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.BLACK: 1,
+            GemColor.BLUE: 1,
+            GemColor.WHITE: 2
+        })
+
+
+def test_take_three_different_tokens_from_not_enough_tokens(initialized_game):
+    initialized_game.token_bank.tokens[GemColor.BLACK] = 0
+    
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.BLACK: 1,
+            GemColor.BLUE: 1,
+            GemColor.WHITE: 1
+        })        
+
+
+def test_take_two_same_tokens_from_not_enough_tokens(initialized_game):
+    initialized_game.token_bank.tokens[GemColor.BLACK] = 3
+    
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.BLACK: 2
+        })
+
+
+def test_invalid_take_tokens_does_not_change_token_bank(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    with pytest.raises(ValueError):
+        initialized_game.take_tokens({
+            GemColor.BLACK: 3
+        })
+
+    assert initialized_game.token_bank.tokens[GemColor.BLACK] == 4
+    assert player.tokens[GemColor.BLACK] == 0
