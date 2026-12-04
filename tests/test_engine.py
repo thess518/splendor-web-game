@@ -24,6 +24,20 @@ def initialized_game(sample_game):
     return sample_game
 
 
+@pytest.fixture
+def payment_card():
+    return Card(
+        card_id=100,
+        tier=1,
+        bonus=GemColor.GREEN,
+        points=1,
+        cost={
+            GemColor.BLACK: 3,
+            GemColor.BLUE: 2
+        }
+    )
+
+
 def test_create_two_players(sample_game):
     sample_game.create_game(2)
 
@@ -257,3 +271,181 @@ def test_invalid_take_tokens_does_not_change_token_bank(initialized_game):
 
     assert initialized_game.token_bank.tokens[GemColor.BLACK] == 4
     assert player.tokens[GemColor.BLACK] == 0
+
+
+def test_can_buy_card_with_regular_tokens(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.BLACK] = 3
+    player.tokens[GemColor.BLUE] = 2
+
+    assert initialized_game.can_buy_card(payment_card) is True
+
+
+def test_cannot_buy_card_with_insufficient_tokens(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLUE] = 1
+
+    assert initialized_game.can_buy_card(payment_card) is False
+
+
+def test_can_buy_card_with_gold_tokens(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.BLACK] = 2
+    player.tokens[GemColor.BLUE] = 1
+    player.tokens[GemColor.GOLD] = 2
+
+    assert initialized_game.can_buy_card(payment_card) is True
+
+
+def test_can_buy_card_with_discount(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.cards[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLUE] = 2
+
+    assert initialized_game.can_buy_card(payment_card) is False
+
+
+def test_can_buy_card_when_cost_is_fully_discounted(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.cards[GemColor.BLACK] = 3
+    player.cards[GemColor.BLUE] = 2
+
+    assert initialized_game.can_buy_card(payment_card) is True
+
+
+def test_calculate_card_payment_without_gold(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.cards[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLACK] = 2
+    player.tokens[GemColor.BLUE] = 2
+
+    payment = initialized_game.calculate_card_payment(payment_card, {})
+
+    assert payment == {
+        GemColor.BLACK: 2,
+        GemColor.BLUE: 2,
+        GemColor.GOLD: 0
+    }
+
+
+def test_calculate_card_payment_with_gold(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.cards[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLUE] = 2
+    player.tokens[GemColor.GOLD] = 1
+
+    payment = initialized_game.calculate_card_payment(
+        payment_card,
+        {GemColor.BLACK: 1}
+    )
+
+    assert payment == {
+        GemColor.BLACK: 1,
+        GemColor.BLUE: 2,
+        GemColor.GOLD: 1
+    }
+
+
+def test_calculate_card_payment_with_gold_replacing_entire_color(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.BLUE] = 2
+    player.tokens[GemColor.GOLD] = 3
+
+    payment = initialized_game.calculate_card_payment(
+        payment_card,
+        {GemColor.BLACK: 3}
+    )
+
+    assert payment == {
+        GemColor.BLACK: 0,
+        GemColor.BLUE: 2,
+        GemColor.GOLD: 3
+    }
+
+
+def test_calculate_card_payment_does_not_modify_card_cost(initialized_game, payment_card):
+    original_cost = payment_card.cost.copy()
+
+    player = initialized_game.players[0]
+    player.cards[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLACK] = 1
+    player.tokens[GemColor.BLUE] = 2
+    player.tokens[GemColor.GOLD] = 1
+
+    initialized_game.calculate_card_payment(
+        payment_card,
+        {GemColor.BLACK: 1}
+    )
+
+    assert payment_card.cost == original_cost
+
+
+def test_calculate_card_payment_with_insufficient_gold(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.BLACK] = 3
+    player.tokens[GemColor.BLUE] = 2
+    player.tokens[GemColor.GOLD] = 0
+
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {GemColor.BLACK: 1}
+        )
+
+
+def test_calculate_card_payment_with_invalid_color(initialized_game, payment_card):
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {"black": 1}
+        )
+
+
+def test_calculate_card_payment_with_gold_as_payment_color(initialized_game, payment_card):
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {GemColor.GOLD: 1}
+        )
+
+
+@pytest.mark.parametrize("amount", [True, -1, 1.5, "1"])
+def test_calculate_card_payment_with_invalid_amount(initialized_game, payment_card, amount):
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {GemColor.BLACK: amount}
+        )
+
+
+def test_calculate_card_payment_with_unrequired_color(initialized_game, payment_card):
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {GemColor.RED: 1}
+        )
+
+
+def test_calculate_card_payment_exceeding_required_amount(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.GOLD] = 3
+
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {GemColor.BLACK: 4}
+        )
+
+
+def test_calculate_card_payment_with_insufficient_regular_tokens(initialized_game, payment_card):
+    player = initialized_game.players[0]
+    player.tokens[GemColor.GOLD] = 1
+
+    with pytest.raises(ValueError):
+        initialized_game.calculate_card_payment(
+            payment_card,
+            {GemColor.BLACK: 1}
+        )

@@ -61,7 +61,7 @@ class GameEngine:
         for color, amount in tokens.items():
             if not isinstance(color, GemColor):
                 raise ValueError("Token color must be a GemColor.")
-            if not isinstance(amount, int):
+            if isinstance(amount, bool) or not isinstance(amount, int):
                 raise ValueError("Token amount must be an integer.")
             if color == GemColor.GOLD:
                 raise ValueError("Players cannot take GOLD tokens directly.")
@@ -88,3 +88,54 @@ class GameEngine:
             self.token_bank.take_tokens(color, amount)
         
         self.players[self.current_player_index].take_tokens(tokens)
+
+    def can_buy_card(self, card: Card) -> bool:
+        player = self.players[self.current_player_index]
+        gold_needed = 0
+
+        for color, amount in card.cost.items():
+            amount = max(0, amount - player.cards[color])
+
+            if player.tokens[color] < amount:
+                gold_needed += amount - player.tokens[color]
+
+        if player.tokens[GemColor.GOLD] < gold_needed:
+            return False
+
+        return True
+
+    def calculate_card_payment(self, card: Card, gold_payment: dict[GemColor, int]):
+        player = self.players[self.current_player_index]
+        payment = card.cost.copy()
+
+        for color, amount in payment.items():
+            payment[color] = max(0, amount - player.cards[color])
+
+        for color, amount in gold_payment.items():
+            if not isinstance(color, GemColor):
+                raise ValueError("Token color must be a GemColor.")
+            
+            if color == GemColor.GOLD:
+                raise ValueError("GOLD tokens cannot replace themselves.")
+            
+            if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0:
+                raise ValueError("GOLD payment amount must be a non-negative integer.")
+
+            if color not in card.cost:
+                raise ValueError("GOLD tokens can only replace the card's required gem colors.")
+
+            if amount > payment[color]:
+                raise ValueError("GOLD payment exceeds the required amount.")
+                
+            payment[color] -= amount
+
+        for color, amount in payment.items():
+            if player.tokens[color] < payment[color]:
+                raise ValueError("Player does not have enough tokens of this color.")
+
+        if player.tokens[GemColor.GOLD] < sum(amount for amount in gold_payment.values()):
+            raise ValueError("Player does not have enough GOLD tokens.")
+
+        payment[GemColor.GOLD] = sum(amount for amount in gold_payment.values())
+
+        return payment
