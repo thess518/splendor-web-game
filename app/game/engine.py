@@ -139,3 +139,23 @@ class GameEngine:
         payment[GemColor.GOLD] = sum(amount for amount in gold_payment.values())
 
         return payment
+
+    def buy_card(self, card: Card, payment: dict[GemColor, int]):
+        player = self.players[self.current_player_index]
+        tier = card.tier
+
+        if card not in self.visible_cards[tier] and card not in player.reserved_cards:
+            raise ValueError("Card must be visible or reserved by the current player.")
+
+        player.buy_card(card, payment)
+
+        for color, amount in payment.items():
+            self.token_bank.return_tokens(color, amount)
+
+        if card in self.visible_cards[tier]:
+            self.visible_cards[tier].remove(card)
+
+            if self.card_deck[tier]:
+                self.visible_cards[tier].append(self.card_deck[tier].pop())
+        else:
+            player.reserved_cards.remove(card)

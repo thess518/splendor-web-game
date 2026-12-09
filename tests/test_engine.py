@@ -25,6 +25,13 @@ def initialized_game(sample_game):
 
 
 @pytest.fixture
+def game_with_player_tokens(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    player.take_tokens({GemColor.BLACK: 2})
+    return initialized_game
+
+
+@pytest.fixture
 def payment_card():
     return Card(
         card_id=100,
@@ -449,3 +456,38 @@ def test_calculate_card_payment_with_insufficient_regular_tokens(initialized_gam
             payment_card,
             {GemColor.BLACK: 1}
         )
+
+
+def test_buy_card(game_with_player_tokens):
+    player = game_with_player_tokens.players[game_with_player_tokens.current_player_index]
+    card = game_with_player_tokens.visible_cards[1][0]
+
+    game_with_player_tokens.buy_card(card, {GemColor.BLACK: 1})
+
+    assert player.cards[card.bonus] == 1
+    assert player.points == card.points
+
+
+def test_refill_visible_card(game_with_player_tokens):
+    card = game_with_player_tokens.visible_cards[1][0]
+
+    game_with_player_tokens.buy_card(card, {GemColor.BLACK: 1})
+
+    assert card not in game_with_player_tokens.visible_cards[card.tier]
+    assert len(game_with_player_tokens.visible_cards[card.tier]) == 4
+
+
+def test_buy_reserved_card(game_with_player_tokens):
+    player = game_with_player_tokens.players[game_with_player_tokens.current_player_index]
+
+    player.reserved_cards.append(game_with_player_tokens.card_deck[1].pop())
+
+    card = player.reserved_cards[0]
+    visible_cards_before = game_with_player_tokens.visible_cards[card.tier].copy()
+
+    game_with_player_tokens.buy_card(card, {GemColor.BLACK: 1})
+
+    assert card not in game_with_player_tokens.visible_cards[card.tier]
+    assert game_with_player_tokens.visible_cards[card.tier] == visible_cards_before
+    assert card not in player.reserved_cards
+    assert len(player.reserved_cards) == 0
