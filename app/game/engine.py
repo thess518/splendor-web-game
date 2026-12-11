@@ -159,3 +159,17 @@ class GameEngine:
                 self.visible_cards[tier].append(self.card_deck[tier].pop())
         else:
             player.reserved_cards.remove(card)
+
+    def select_noble(self, noble: Noble):
+        player = self.players[self.current_player_index]
+
+        if noble not in self.available_nobles:
+            raise ValueError("Noble must be one of the available nobles.")
+
+        for color, amount in noble.request.items():
+            if player.cards[color] < amount:
+                raise ValueError("Player does not meet the noble's requirements.")
+
+        player.nobles.append(noble)
+        player.points += 3
+        self.available_nobles.remove(noble)

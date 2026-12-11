@@ -32,6 +32,19 @@ def game_with_player_tokens(initialized_game):
 
 
 @pytest.fixture
+def game_with_player_cards(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    player.cards = {
+        GemColor.BLACK: 4,
+        GemColor.BLUE: 4,
+        GemColor.GREEN: 4,
+        GemColor.RED: 4,
+        GemColor.WHITE: 4
+    }
+    return initialized_game
+
+
+@pytest.fixture
 def payment_card():
     return Card(
         card_id=100,
@@ -491,3 +504,42 @@ def test_buy_reserved_card(game_with_player_tokens):
     assert game_with_player_tokens.visible_cards[card.tier] == visible_cards_before
     assert card not in player.reserved_cards
     assert len(player.reserved_cards) == 0
+
+
+def test_noble_adds_points(game_with_player_cards):
+    player = game_with_player_cards.players[game_with_player_cards.current_player_index]
+    noble = game_with_player_cards.available_nobles[0]
+
+    game_with_player_cards.select_noble(noble)
+
+    assert noble in player.nobles
+    assert player.points == 3
+
+
+def test_select_unavailable_noble(game_with_player_cards):
+    invalid_noble = {100: {GemColor.WHITE: 5}}
+
+    with pytest.raises(ValueError):
+        game_with_player_cards.select_noble(invalid_noble)
+
+
+def test_select_noble_without_enough_cards(game_with_player_cards):
+    player = game_with_player_cards.players[game_with_player_cards.current_player_index]
+    noble = game_with_player_cards.available_nobles[0]
+
+    color = next(iter(noble.request))
+    player.cards[color] = noble.request[color] - 1
+
+    with pytest.raises(ValueError):
+        game_with_player_cards.select_noble(noble)
+    assert player.points == 0
+    assert noble not in player.nobles
+    assert noble in game_with_player_cards.available_nobles
+
+
+def test_select_noble_removes_it_from_available_nobles(game_with_player_cards):
+    noble = game_with_player_cards.available_nobles[0]
+
+    game_with_player_cards.select_noble(noble)
+
+    assert noble not in game_with_player_cards.available_nobles
