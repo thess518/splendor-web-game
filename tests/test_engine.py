@@ -543,3 +543,17 @@ def test_select_noble_removes_it_from_available_nobles(game_with_player_cards):
     game_with_player_cards.select_noble(noble)
 
     assert noble not in game_with_player_cards.available_nobles
+
+
+def test_next_turn(initialized_game):
+    initialized_game.next_turn()
+
+    assert initialized_game.current_player_index == 1
+
+
+def test_next_turn_returns_to_first_player(initialized_game):
+    initialized_game.current_player_index = len(initialized_game.players) - 1
+
+    initialized_game.next_turn()
+
+    assert initialized_game.current_player_index == 0

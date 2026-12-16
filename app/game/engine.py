@@ -173,3 +173,9 @@ class GameEngine:
         player.nobles.append(noble)
         player.points += 3
         self.available_nobles.remove(noble)
+
+    def next_turn(self):
+        if self.current_player_index == len(self.players) - 1:
+            self.current_player_index = 0
+        else:
+            self.current_player_index += 1
