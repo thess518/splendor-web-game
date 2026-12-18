@@ -179,3 +179,26 @@ class GameEngine:
             self.current_player_index = 0
         else:
             self.current_player_index += 1
+
+    def reserve_card(self, card: Card):
+        player = self.players[self.current_player_index]
+        tier = card.tier
+
+        if len(player.reserved_cards) >= 3:
+            raise ValueError("Player cannot reserve more than 3 cards.")
+
+        if card in self.visible_cards[tier]:
+            self.visible_cards[tier].remove(card)
+
+            if self.card_deck[tier]:
+                self.visible_cards[tier].append(self.card_deck[tier].pop())
+        elif self.card_deck[tier] and card == self.card_deck[tier][-1]:
+            self.card_deck[tier].pop()
+        else:
+            raise ValueError("Card must be visible or at the top of a deck.")
+
+        player.reserve_card(card)
+
+        if self.token_bank.tokens[GemColor.GOLD] > 0:
+            self.token_bank.take_tokens(GemColor.GOLD, 1)
+            player.take_tokens({GemColor.GOLD: 1})

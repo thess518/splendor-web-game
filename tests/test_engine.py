@@ -557,3 +557,50 @@ def test_next_turn_returns_to_first_player(initialized_game):
     initialized_game.next_turn()
 
     assert initialized_game.current_player_index == 0
+
+
+def test_reserve_visible_card(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    card = initialized_game.visible_cards[1][0]
+
+    initialized_game.reserve_card(card)
+
+    assert card in player.reserved_cards
+    assert card not in initialized_game.visible_cards[1]
+    assert len(initialized_game.visible_cards[1]) == 4
+
+
+def test_reserve_card_at_the_top_of_a_deck(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    card = initialized_game.card_deck[1][-1]
+
+    initialized_game.reserve_card(card)
+
+    assert card in player.reserved_cards
+    assert card not in initialized_game.card_deck[1]
+    assert player.tokens[GemColor.GOLD] == 1
+
+
+def test_reserve_invalid_card(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    card = initialized_game.card_deck[1][-1]
+    
+    initialized_game.card_deck[1].pop()
+
+    with pytest.raises(ValueError):
+        initialized_game.reserve_card(card)
+    assert card not in player.reserved_cards
+    assert player.tokens[GemColor.GOLD] == 0
+
+
+def test_reserve_card_gives_gold_token(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    initialized_game.reserve_card(initialized_game.card_deck[1][-1])
+
+    assert player.tokens[GemColor.GOLD] == 1
+
+    initialized_game.token_bank.tokens[GemColor.GOLD] = 0
+    initialized_game.reserve_card(initialized_game.card_deck[1][-1])
+
+    assert player.tokens[GemColor.GOLD] == 1
