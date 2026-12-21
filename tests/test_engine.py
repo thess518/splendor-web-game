@@ -604,3 +604,73 @@ def test_reserve_card_gives_gold_token(initialized_game):
     initialized_game.reserve_card(initialized_game.card_deck[1][-1])
 
     assert player.tokens[GemColor.GOLD] == 1
+
+
+def test_game_not_over_with_less_than_15_points(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    player.points = 14
+
+    assert not initialized_game.is_game_over()
+
+
+def test_game_not_over_before_last_player_finishes(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    player.points = 15
+
+    assert not initialized_game.is_game_over()
+
+
+def test_is_game_over(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    player.points = 15
+    initialized_game.current_player_index = len(initialized_game.players) -1
+
+    assert initialized_game.is_game_over()
+
+
+def test_find_winner(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    player.points = 15
+    initialized_game.current_player_index = len(initialized_game.players) -1
+
+    assert initialized_game.find_winner() == player
+
+
+def test_find_winner_with_fewer_development_cards(initialized_game):
+    player1 = initialized_game.players[0]
+    player2 = initialized_game.players[1]
+
+    player1.points = 15
+    player2.points = 15
+
+    player1.cards[GemColor.BLACK] = 1
+    player2.cards[GemColor.BLACK] = 0
+
+    initialized_game.current_player_index = len(initialized_game.players) -1
+
+    assert initialized_game.find_winner() == player2
+
+
+def test_find_winner_returns_none_for_draw(initialized_game):
+    player1 = initialized_game.players[initialized_game.current_player_index]
+    player2 = initialized_game.players[initialized_game.current_player_index + 1]
+    
+    player1.points = 15
+    player2.points = 15
+
+    initialized_game.current_player_index = len(initialized_game.players) -1
+
+    assert initialized_game.find_winner() is None
+
+
+def test_find_winner_raises_error_if_game_not_over(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    player.points = 15
+
+    with pytest.raises(ValueError):
+        initialized_game.find_winner()

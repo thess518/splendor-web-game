@@ -202,3 +202,34 @@ class GameEngine:
         if self.token_bank.tokens[GemColor.GOLD] > 0:
             self.token_bank.take_tokens(GemColor.GOLD, 1)
             player.take_tokens({GemColor.GOLD: 1})
+
+    def is_game_over(self) -> bool:
+        if self.current_player_index != len(self.players) -1:
+            return False
+        elif max(player.points for player in self.players) < 15:
+            return False
+        else:
+            return True
+
+    def find_winner(self) -> Player | None:
+        if not self.is_game_over():
+            raise ValueError("The game has not ended yet.")
+
+        max_points = max(player.points for player in self.players)
+
+        candidates = [
+            player for player in self.players
+            if player.points == max_points
+        ]
+
+        if len(candidates) == 1:
+            return candidates[0]
+        
+        min_cards = min(sum(player.cards.values()) for player in candidates)
+
+        candidates = [
+            player for player in candidates
+            if sum(player.cards.values()) == min_cards
+        ]
+
+        return candidates[0] if len(candidates) == 1 else None
