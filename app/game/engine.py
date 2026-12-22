@@ -15,6 +15,13 @@ class GameEngine:
         self.visible_cards = {}
         self.available_nobles = []
 
+    def _validate_token_dict(self, tokens: dict[GemColor, int]):
+        for color, amount in tokens.items():
+            if not isinstance(color, GemColor):
+                raise ValueError("Token color must be a GemColor.")
+            if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
+                raise ValueError("Token amount must be a positive integer.")
+
     def create_game(self, player_count: int):
         if player_count not in [2, 3, 4]:
             raise ValueError("Player count must be between 2 and 4.")
@@ -58,13 +65,10 @@ class GameEngine:
         self.available_nobles = random.sample(nobles, number_of_nobles)
 
     def take_tokens(self, tokens: dict[GemColor, int]):
-        for color, amount in tokens.items():
-            if not isinstance(color, GemColor):
-                raise ValueError("Token color must be a GemColor.")
-            if isinstance(amount, bool) or not isinstance(amount, int):
-                raise ValueError("Token amount must be an integer.")
-            if color == GemColor.GOLD:
-                raise ValueError("Players cannot take GOLD tokens directly.")
+        self._validate_token_dict(tokens)
+
+        if GemColor.GOLD in tokens:
+            raise ValueError("Players cannot take GOLD tokens directly.")
 
         if len(tokens) == 3:
             if not all(amount == 1 for amount in tokens.values()):
@@ -105,6 +109,8 @@ class GameEngine:
         return True
 
     def calculate_card_payment(self, card: Card, gold_payment: dict[GemColor, int]):
+        self._validate_token_dict(gold_payment)
+        
         player = self.players[self.current_player_index]
         payment = card.cost.copy()
 
@@ -112,15 +118,9 @@ class GameEngine:
             payment[color] = max(0, amount - player.cards[color])
 
         for color, amount in gold_payment.items():
-            if not isinstance(color, GemColor):
-                raise ValueError("Token color must be a GemColor.")
-            
             if color == GemColor.GOLD:
                 raise ValueError("GOLD tokens cannot replace themselves.")
             
-            if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0:
-                raise ValueError("GOLD payment amount must be a non-negative integer.")
-
             if color not in card.cost:
                 raise ValueError("GOLD tokens can only replace the card's required gem colors.")
 
@@ -181,11 +181,7 @@ class GameEngine:
         return max(tokens - 10, 0)
     
     def return_tokens(self, tokens: dict[GemColor, int]):
-        for color, amount in tokens.items():
-            if not isinstance(color, GemColor):
-                raise ValueError("Token color must be a GemColor.")
-            if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
-                raise ValueError("Token amount must be a positive integer.")
+        self._validate_token_dict(tokens)
                     
         player = self.players[self.current_player_index]
         exceeded_tokens = self.get_exceeded_token_count()
