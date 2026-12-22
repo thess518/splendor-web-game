@@ -174,6 +174,33 @@ class GameEngine:
         player.points += 3
         self.available_nobles.remove(noble)
 
+    def get_exceeded_token_count(self):
+        player = self.players[self.current_player_index]
+        tokens = sum(amount for amount in player.tokens.values())
+
+        return max(tokens - 10, 0)
+    
+    def return_tokens(self, tokens: dict[GemColor, int]):
+        for color, amount in tokens.items():
+            if not isinstance(color, GemColor):
+                raise ValueError("Token color must be a GemColor.")
+            if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
+                raise ValueError("Token amount must be a positive integer.")
+                    
+        player = self.players[self.current_player_index]
+        exceeded_tokens = self.get_exceeded_token_count()
+
+        if sum(amount for amount in tokens.values()) != exceeded_tokens:
+            raise ValueError("Returned token count must equal the exceeded token count.")
+
+        for color, amount in tokens.items():
+            if player.tokens[color] < amount:
+                raise ValueError("Player does not have enough tokens.")
+
+        for color, amount in tokens.items():
+            player.tokens[color] -= amount
+            self.token_bank.return_tokens(color, amount)
+
     def next_turn(self):
         if self.current_player_index == len(self.players) - 1:
             self.current_player_index = 0

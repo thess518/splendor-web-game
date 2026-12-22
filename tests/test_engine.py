@@ -545,6 +545,82 @@ def test_select_noble_removes_it_from_available_nobles(game_with_player_cards):
     assert noble not in game_with_player_cards.available_nobles
 
 
+def test_get_exceeded_token_count(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    player.tokens[GemColor.BLACK] = 4
+    player.tokens[GemColor.BLUE] = 4
+
+    assert initialized_game.get_exceeded_token_count() == 0
+
+    player.tokens[GemColor.GREEN] = 4
+
+    assert initialized_game.get_exceeded_token_count() == 2
+
+
+def test_return_tokens(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    player.tokens[GemColor.BLACK] = 4
+    player.tokens[GemColor.BLUE] = 4
+    player.tokens[GemColor.GREEN] = 4
+
+    initialized_game.return_tokens({GemColor.BLACK: 2})
+
+    assert player.tokens[GemColor.BLACK] == 2
+    assert player.tokens[GemColor.BLUE] == 4
+    assert player.tokens[GemColor.GREEN] == 4
+    assert initialized_game.token_bank.tokens[GemColor.BLACK] == 6
+
+
+def test_return_tokens_when_not_exceeded(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    player.tokens[GemColor.BLACK] = 4
+
+    with pytest.raises(ValueError):
+        initialized_game.return_tokens({GemColor.BLACK: 2})
+
+
+def test_return_more_tokens_than_player_has(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    player.tokens[GemColor.BLACK] = 3
+    player.tokens[GemColor.BLUE] = 4
+    player.tokens[GemColor.GREEN] = 4
+
+    with pytest.raises(ValueError):
+        initialized_game.return_tokens({GemColor.BLACK: 4})
+
+    assert player.tokens[GemColor.BLACK] == 3
+
+
+def test_return_more_tokens_than_exceeded(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    player.tokens[GemColor.BLACK] = 4
+    player.tokens[GemColor.BLUE] = 4
+    player.tokens[GemColor.GREEN] = 3
+
+    with pytest.raises(ValueError):
+        initialized_game.return_tokens({GemColor.BLACK: 3})
+
+    assert player.tokens[GemColor.BLACK] == 4
+
+
+def test_return_less_tokens_than_exceeded_tokens(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    player.tokens[GemColor.BLACK] = 4
+    player.tokens[GemColor.BLUE] = 4
+    player.tokens[GemColor.GREEN] = 4
+
+    with pytest.raises(ValueError):
+        initialized_game.return_tokens({GemColor.BLACK: 1})
+
+    assert player.tokens[GemColor.BLACK] == 4
+
+
 def test_next_turn(initialized_game):
     initialized_game.next_turn()
 
