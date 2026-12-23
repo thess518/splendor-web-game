@@ -506,6 +506,48 @@ def test_buy_reserved_card(game_with_player_tokens):
     assert len(player.reserved_cards) == 0
 
 
+def test_get_eligible_nobles(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    noble1 = Noble(0, {GemColor.WHITE: 4, GemColor.BLUE: 4})
+    noble2 = Noble(1, {GemColor.BLUE: 4, GemColor.GREEN: 4})
+    
+    initialized_game.available_nobles = [noble1, noble2]
+
+    player.cards[GemColor.WHITE] = 4
+    player.cards[GemColor.BLUE] = 4
+
+    assert noble1 in initialized_game.get_eligible_nobles()
+    assert noble2 not in initialized_game.get_eligible_nobles()
+
+    player.cards[GemColor.GREEN] = 4
+
+    assert noble1 in initialized_game.get_eligible_nobles()
+    assert noble2 in initialized_game.get_eligible_nobles()
+
+
+def test_get_eligible_nobles_with_not_enough_cards(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+    
+    initialized_game.available_nobles = [Noble(0, {GemColor.WHITE: 4, GemColor.BLUE: 4})]
+
+    player.cards[GemColor.WHITE] = 4
+    player.cards[GemColor.BLUE] = 3
+
+    assert initialized_game.get_eligible_nobles() == []
+
+    
+def test_get_eligible_nobles_with_no_available_nobles(initialized_game):
+    player = initialized_game.players[initialized_game.current_player_index]
+
+    player.cards[GemColor.WHITE] = 4
+    player.cards[GemColor.BLUE] = 4
+
+    initialized_game.available_nobles = []
+
+    assert initialized_game.get_eligible_nobles() == []
+
+
 def test_noble_adds_points(game_with_player_cards):
     player = game_with_player_cards.players[game_with_player_cards.current_player_index]
     noble = game_with_player_cards.available_nobles[0]
@@ -543,6 +585,28 @@ def test_select_noble_removes_it_from_available_nobles(game_with_player_cards):
     game_with_player_cards.select_noble(noble)
 
     assert noble not in game_with_player_cards.available_nobles
+
+
+def test_player_cannot_select_two_nobles_in_one_turn(game_with_player_cards):
+    game_with_player_cards.select_noble(game_with_player_cards.available_nobles[0])
+
+    assert game_with_player_cards.noble_selected_this_turn is True
+    assert len(game_with_player_cards.players[game_with_player_cards.current_player_index].nobles) == 1
+
+    with pytest.raises(ValueError):
+        game_with_player_cards.select_noble(game_with_player_cards.available_nobles[0])
+
+
+def test_noble_selection_resets_after_next_turn(game_with_player_cards):
+    game_with_player_cards.select_noble(
+        game_with_player_cards.available_nobles[0]
+    )
+
+    assert game_with_player_cards.noble_selected_this_turn is True
+
+    game_with_player_cards.next_turn()
+
+    assert game_with_player_cards.noble_selected_this_turn is False
 
 
 def test_get_exceeded_token_count(initialized_game):

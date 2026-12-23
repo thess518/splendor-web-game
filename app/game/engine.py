@@ -14,6 +14,7 @@ class GameEngine:
         self.card_deck = {}
         self.visible_cards = {}
         self.available_nobles = []
+        self.noble_selected_this_turn = False
 
     def _validate_token_dict(self, tokens: dict[GemColor, int]):
         for color, amount in tokens.items():
@@ -160,7 +161,20 @@ class GameEngine:
         else:
             player.reserved_cards.remove(card)
 
+    def get_eligible_nobles(self) -> list[Noble]:
+        player = self.players[self.current_player_index]
+        eligible_nobles = []
+
+        for noble in self.available_nobles:
+            if all(player.cards[color] >= amount for color, amount in noble.request.items()):
+                eligible_nobles.append(noble)
+
+        return eligible_nobles
+
     def select_noble(self, noble: Noble):
+        if self.noble_selected_this_turn:
+            raise ValueError("Noble already selected this turn.")
+
         player = self.players[self.current_player_index]
 
         if noble not in self.available_nobles:
@@ -173,8 +187,9 @@ class GameEngine:
         player.nobles.append(noble)
         player.points += 3
         self.available_nobles.remove(noble)
+        self.noble_selected_this_turn = True
 
-    def get_exceeded_token_count(self):
+    def get_exceeded_token_count(self) -> int:
         player = self.players[self.current_player_index]
         tokens = sum(amount for amount in player.tokens.values())
 
@@ -202,6 +217,8 @@ class GameEngine:
             self.current_player_index = 0
         else:
             self.current_player_index += 1
+
+        self.noble_selected_this_turn = False
 
     def reserve_card(self, card: Card):
         player = self.players[self.current_player_index]
